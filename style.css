@@ -1,0 +1,465 @@
+:root {
+  --pink: #ff6fa5;
+  --warm: #ffb86b;
+  --card: #fff7fb;
+  --text-dark: #2a1a2e;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, #1a0b1f 0%, #2b0f2e 50%, #3a0f28 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #fff;
+  overflow-x: hidden;
+  padding-bottom: calc(80px + var(--safe-b));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Scroll progress ===== */
+#progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--pink), var(--warm));
+  z-index: 1000;
+  transition: width 0.1s linear;
+}
+
+/* ===== Летающие сердечки ===== */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.heart-float {
+  position: absolute;
+  bottom: -60px;
+  font-size: 22px;
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.7; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+.hero h1 {
+  font-size: clamp(28px, 8vw, 44px);
+  line-height: 1.2;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--pink), var(--warm));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+.hero p {
+  color: rgba(255,255,255,0.75);
+  font-size: 17px;
+  max-width: 320px;
+  margin-bottom: 40px;
+  line-height: 1.5;
+}
+.scroll-hint {
+  position: absolute;
+  bottom: calc(100px + var(--safe-b));
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+/* ===== Секции ===== */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 60px 20px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.section-title {
+  font-size: clamp(24px, 6vw, 32px);
+  text-align: center;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--pink), var(--warm));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+.section-sub {
+  text-align: center;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 32px;
+  font-size: 15px;
+}
+
+/* ===== Какая ты ===== */
+.quality-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.quality-card {
+  background: var(--card);
+  color: var(--text-dark);
+  padding: 18px 20px;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(255, 111, 165, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(20px) rotate(var(--tilt, 0deg));
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.quality-card.visible {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--tilt, 0deg));
+}
+.quality-num {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--warm));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ===== Игры ===== */
+.games-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.game-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255, 111, 165, 0.2);
+  border-radius: 22px;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 10px;
+}
+.game-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+}
+.game-hud {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.hud-badge {
+  background: rgba(255, 111, 165, 0.15);
+  color: var(--pink);
+  padding: 6px 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.hud-badge.time {
+  color: var(--warm);
+  background: rgba(255, 184, 107, 0.15);
+}
+
+.game-area {
+  position: relative;
+  height: 380px;
+  background: radial-gradient(circle at 50% 50%, rgba(255,111,165,0.08), rgba(0,0,0,0.3));
+  border-radius: 16px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game-photo {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-color: rgba(255, 111, 165, 0.25);
+  border: 3px solid var(--pink);
+  box-shadow: 0 4px 20px rgba(255, 111, 165, 0.5);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  animation: popIn 0.25s ease forwards;
+  transition: transform 0.1s;
+}
+.game-photo.tapped {
+  animation: popOut 0.3s ease forwards;
+  pointer-events: none;
+}
+.game-photo.fadeout {
+  animation: fadeOut 0.3s ease forwards;
+  pointer-events: none;
+}
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+@keyframes popOut {
+  from { transform: scale(1); opacity: 1; }
+  to   { transform: scale(1.5); opacity: 0; }
+}
+@keyframes fadeOut {
+  to { transform: scale(0.7); opacity: 0; }
+}
+
+.burst-heart {
+  position: absolute;
+  font-size: 22px;
+  pointer-events: none;
+  animation: burstUp 0.8s ease-out forwards;
+  z-index: 5;
+}
+@keyframes burstUp {
+  0%   { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(-50%, -180%) scale(1.4); opacity: 0; }
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 11, 31, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  border-radius: 16px;
+  z-index: 10;
+}
+.game-overlay.hidden { display: none; }
+.game-overlay h4 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.game-overlay p {
+  color: rgba(255,255,255,0.7);
+  font-size: 14px;
+  margin-bottom: 20px;
+  max-width: 260px;
+  line-height: 1.4;
+}
+.game-final-score {
+  font-size: 44px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--pink), var(--warm));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+  line-height: 1;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink), var(--warm));
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(255, 111, 165, 0.4);
+  transition: transform 0.15s;
+  min-height: 48px;
+  font-family: inherit;
+}
+.btn-primary:active { transform: scale(0.96); }
+
+/* ===== Стихи ===== */
+.poem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.poem-card {
+  background: var(--card);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(255, 111, 165, 0.18);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.poem-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.poem-photo {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+  background: linear-gradient(135deg, rgba(255,111,165,0.2), rgba(255,184,107,0.2));
+}
+.poem-body {
+  padding: 20px 22px 24px;
+}
+.poem-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+.poem-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4a3a4e;
+  white-space: pre-line;
+  font-style: italic;
+}
+
+/* ===== Footer ===== */
+.footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 40px 20px 20px;
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+}
+
+/* ===== Нижняя навигация ===== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(26, 11, 31, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255, 111, 165, 0.15);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 8px calc(10px + var(--safe-b));
+  z-index: 100;
+}
+.nav-btn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.55);
+  font-size: 24px;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 14px;
+  min-width: 56px;
+  min-height: 48px;
+  transition: all 0.2s;
+  line-height: 1;
+}
+.nav-btn:active {
+  background: rgba(255, 111, 165, 0.15);
+  transform: scale(0.94);
+}
+
+/* ===== Кнопка музыки ===== */
+.music-btn {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  right: 14px;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(26, 11, 31, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 111, 165, 0.35);
+  border-radius: 30px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 111, 165, 0.25);
+  transition: transform 0.15s, background 0.25s, border-color 0.25s;
+  min-height: 44px;
+  -webkit-tap-highlight-color: transparent;
+}
+.music-btn:active { transform: scale(0.94); }
+
+.music-btn.playing {
+  background: linear-gradient(135deg, rgba(255,111,165,0.35), rgba(255,184,107,0.35));
+  border-color: var(--pink);
+  box-shadow: 0 6px 28px rgba(255, 111, 165, 0.55);
+}
+
+.music-text {
+  background: linear-gradient(135deg, var(--pink), var(--warm));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+}
+
+.music-icon {
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1;
+}
+.music-btn.playing .music-icon {
+  animation: musicPulse 1s ease-in-out infinite;
+}
+@keyframes musicPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.25); }
+}
